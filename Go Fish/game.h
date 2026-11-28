@@ -27,6 +27,8 @@ typedef struct
     int currentStreak;
     int bestStreak;
 
+    int isBot; // 0 = Human, 1 = Bot
+
 } Player;//defines properties of player
 
 typedef struct
