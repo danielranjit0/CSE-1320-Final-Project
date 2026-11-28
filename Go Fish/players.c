@@ -9,7 +9,7 @@
 
 int playerFunction(Game *game)
 {
-    int players, cards;
+    int players, numBots, cards;
 
     srand(time(NULL)); // Random number generator
 
@@ -31,10 +31,25 @@ int playerFunction(Game *game)
         return 1;
     }
 
+    printf("How many of those %d players are bots (0-%d): \n", players, players - 1);
+    scanf("%d", &numBots);
+
+    if (numBots < 0 || numBots >= players)
+    {
+        printf("Invalid number of bots! There must be at least 1 human player.\n");
+        return 1;
+    }
+
     // 1. Save player count and reset deck/player states in the Game struct
     game->playerCount = players;
     game->currentPlayer = 0;
     game->deckCount = 0;
+
+    // Assign bots to the last 'numBots' seats (e.g., Player 1 = Human, Player 2 = Bot)
+    for (int p = 0; p < players; p++)
+    {
+        game->players[p].isBot = (p >= players - numBots) ? 1 : 0;
+    }
 
     // 2. Build the 52-card deck inside game->deck
     char suits[4] = {'D', 'H', 'S', 'C'};
@@ -63,7 +78,10 @@ int playerFunction(Game *game)
         game->players[p].handCount = 0;
         game->players[p].books = 0;
 
-        printf("Player %d's Hand: ", p + 1);
+        if (game->players[p].isBot)
+            printf("Player %d (Bot) was dealt %d cards.", p + 1, cards);
+        else
+            printf("Player %d's Hand: ", p + 1);
 
         for (int c = 0; c < cards; c++)
         {
@@ -74,11 +92,14 @@ int playerFunction(Game *game)
             game->players[p].hand[game->players[p].handCount] = dealtCard;
             game->players[p].handCount++;
 
-            printf("%d%c ", dealtCard.rank, dealtCard.suit);
+            if (!game->players[p].isBot)
+            {
+                printf("%d%c ", dealtCard.rank, dealtCard.suit);
+            }
         }
         printf("\n");
 
-        checkBook(&game -> players[p]);
+        checkBook(&game->players[p]);
     }
 
     return 0;
