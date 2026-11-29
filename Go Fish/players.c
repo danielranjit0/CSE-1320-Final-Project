@@ -40,7 +40,7 @@ int playerFunction(Game *game)
         return 1;
     }
 
-    // 1. Save player count and reset deck/player states in the Game struct
+    //Save player count and reset deck/player states in the Game struct
     game->playerCount = players;
     game->currentPlayer = 0;
     game->deckCount = 0;
@@ -48,10 +48,10 @@ int playerFunction(Game *game)
     // Assign bots to the last 'numBots' seats (e.g., Player 1 = Human, Player 2 = Bot)
     for (int p = 0; p < players; p++)
     {
-        game->players[p].isBot = (p >= players - numBots) ? 1 : 0;
+        game->players[p].isBot = (p >= players - numBots) ? 1 : 0; //another way of writing an if statement
     }
 
-    // 2. Build the 52-card deck inside game->deck
+    //Build the 52-card deck
     char suits[4] = {'D', 'H', 'S', 'C'};
     for (int s = 0; s < 4; s++)
     {
@@ -63,22 +63,22 @@ int playerFunction(Game *game)
         }
     }
 
-    // 3. Shuffle the deck (Fisher-Yates shuffle)
+    //Shuffle the deck
     for (int i = game->deckCount - 1; i > 0; i--)
     {
         int j = rand() % (i + 1);
-        Card temp = game->deck[i];
-        game->deck[i] = game->deck[j];
-        game->deck[j] = temp;
+        Card temp = game->deck[i]; //keep track of current card
+        game->deck[i] = game->deck[j]; //random card to current position
+        game->deck[j] = temp; //current card to reandom postition
     }
 
-    // 4. Deal cards from game->deck into each player's hand
+    //Deals the cards to the players
     for (int p = 0; p < players; p++)
     {
-        game->players[p].handCount = 0;
+        game->players[p].handCount = 0;//removes all information from previous game by resetting everything
         game->players[p].books = 0;
 
-        if (game->players[p].isBot)
+        if (game->players[p].isBot) //display differnt messages based on bot or human
             printf("Player %d (Bot) was dealt %d cards.", p + 1, cards);
         else
             printf("Player %d's Hand: ", p + 1);
@@ -89,8 +89,8 @@ int playerFunction(Game *game)
             Card dealtCard = game->deck[game->deckCount - 1];
             game->deckCount--;
 
-            game->players[p].hand[game->players[p].handCount] = dealtCard;
-            game->players[p].handCount++;
+            game->players[p].hand[game->players[p].handCount] = dealtCard;//keep cards organized
+            game->players[p].handCount++;//keeps crack of how many cards the person has
 
             if (!game->players[p].isBot)
             {
@@ -99,6 +99,7 @@ int playerFunction(Game *game)
         }
         printf("\n");
 
+        //checks and removes cards if it has 4 of the same kind
         checkBook(&game->players[p]);
     }
 
