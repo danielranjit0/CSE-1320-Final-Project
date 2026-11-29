@@ -41,6 +41,7 @@ int playerFunction(Game *game)
     }
 
     //Save player count and reset deck/player states in the Game struct
+    //using the arrow opperatior allowing access to the value inside struct
     game->playerCount = players;
     game->currentPlayer = 0;
     game->deckCount = 0;
